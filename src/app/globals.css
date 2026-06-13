@@ -1,0 +1,1911 @@
+@import "tailwindcss";
+@import "../../node_modules/tw-animate-css/dist/tw-animate.css";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --brand-color: #36d080;
+  --brand-color-light: #36d080;
+  --brand-color-dark: #36d080;
+
+  /* Light theme — Zinc palette */
+  --background-color: #ffffff;
+  --text-color: #18181b;
+  --text-dimmed: #71717a;
+  --surface-color: #f4f4f5;
+  --border-color: #e4e4e7;
+  --menu-background: #ffffff;
+  --menu-text: #18181b;
+
+  --card-background: #ffffff;
+  --gray-background: #f4f4f5;
+  --green-background: #d3e8d4ff;
+  --red-background: rgb(198, 150, 150);
+  --hover-background: #f4f4f5;
+  --secondary-text: #52525b;
+  --muted-text: #71717a;
+  --light-blue-bg: #e3f2fd;
+  --light-blue-text: #1976d2;
+  --light-green-bg: #f0f9ff;
+  --light-amber-bg: #fffbeb;
+  --error-bg: #fee2e2;
+  --error-color: #dc3545;
+  --disabled-bg: #f4f4f5;
+  --disabled-border: #e4e4e7;
+  --input-bg: #ffffff;
+  --button-secondary-bg: #f4f4f5;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --purple-color: #9c27b0;
+  --purple-light-bg: #f3e5f5;
+  --success-color: #40c057;
+  --warning-color: #fab005;
+  --success-bg: #e6fcf5;
+  --warning-bg: #fff9db;
+  --text-color-secondary: #a1a1aa;
+  --light-gray-bg: #f4f4f5;
+  --hover-bg: #e4e4e7;
+
+  /* Navigation */
+  --nav-bg: #ffffff;
+  --nav-active-bg: #f4f4f5;
+  --nav-text: #71717a;
+  --nav-text-active: #18181b;
+  --nav-divider: #e4e4e7;
+  --nav-card-bg: #f4f4f5;
+
+  /* Buttons */
+  --btn-primary-bg: #18181b;
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #18181b;
+  --btn-primary-hover: #27272a;
+  --btn-secondary-bg: #e4e4e7;
+  --btn-secondary-text: #18181b;
+  --btn-secondary-hover: #d4d4d8;
+  --btn-destructive-bg: #ef4444;
+  --btn-destructive-text: #ffffff;
+  --btn-ghost-text: #71717a;
+  --btn-ghost-hover: #f4f4f5;
+  --btn-radius: 12px;
+
+  /* Username / handle */
+  --username-color: #36d080;
+
+  /* Inputs */
+  --input-bg: #ffffff;
+  --input-border: #e4e4e7;
+  --input-text: #18181b;
+  --input-placeholder: #a1a1aa;
+  --input-focus-border: #18181b;
+  --input-radius: 10px;
+
+  /* Status colors */
+  --status-draft: #6c757d;
+  --status-in-production: #fd7e14;
+  --status-ready-for-review: #20c997;
+  --status-in-edit: #0d6efd;
+  --status-completed: #198754;
+  --status-archived: #dc3545;
+
+  /* Tailwind/shadcn tokens — Zinc light */
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #a1a1aa;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: #f4f4f5;
+  --sidebar-foreground: #18181b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #e4e4e7;
+  --sidebar-accent-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #a1a1aa;
+}
+
+[data-mantine-color-scheme="dark"],
+html.dark {
+  /* Dark theme — Zinc palette */
+  --background-color: #09090b;
+  --text-color: #ffffff;
+  --text-dimmed: #a1a1aa;
+  --surface-color: #18181b;
+  --border-color: #27272a;
+  --menu-background: #18181b;
+  --menu-text: #ffffff;
+
+  --card-background: #18181b;
+  --gray-background: #18181b;
+  --green-background: #203325;
+  --red-background: #332020;
+  --hover-background: #27272a;
+  --secondary-text: #d4d4d8;
+  --muted-text: #a1a1aa;
+  --light-blue-bg: #1e3a8a;
+  --light-blue-text: #60a5fa;
+  --light-green-bg: #1e3a8a;
+  --light-amber-bg: #451a03;
+  --error-bg: #7f1d1d;
+  --error-color: #ff6b6b;
+  --disabled-bg: #27272a;
+  --disabled-border: #3f3f46;
+  --input-bg: #18181b;
+  --button-secondary-bg: #27272a;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --purple-color: #b794f6;
+  --purple-light-bg: #2d1b69;
+  --success-color: #68d391;
+  --warning-color: #fbd38d;
+  --success-bg: #1a202c;
+  --warning-bg: #2d3748;
+  --text-color-secondary: #a1a1aa;
+  --light-gray-bg: #27272a;
+  --hover-bg: #3f3f46;
+
+  /* Navigation */
+  --nav-bg: #18181b;
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+  --nav-text: #a1a1aa;
+  --nav-text-active: #ffffff;
+  --nav-divider: #27272a;
+  --nav-card-bg: #27272a;
+
+  /* Buttons */
+  --btn-primary-bg: #36d080;
+  --btn-primary-text: #09090b;
+  --btn-primary-hover: #2db86e;
+  --btn-secondary-bg: #27272a;
+  --btn-secondary-text: #d4d4d8;
+  --btn-secondary-hover: #3f3f46;
+  --btn-destructive-bg: #ef4444;
+  --btn-destructive-text: #ffffff;
+  --btn-ghost-text: #a1a1aa;
+  --btn-ghost-hover: #27272a;
+  --btn-radius: 12px;
+
+  /* Username / handle */
+  --username-color: #36d080;
+
+  /* Inputs */
+  --input-bg: #18181b;
+  --input-border: #27272a;
+  --input-text: #ffffff;
+  --input-placeholder: #52525b;
+  --input-focus-border: #ffffff;
+  --input-radius: 10px;
+
+  /* Status colors - adjusted for dark theme */
+  --status-draft: #a6a7ab;
+  --status-in-production: #ff922b;
+  --status-ready-for-review: #51cf66;
+  --status-in-edit: #339af0;
+  --status-completed: #51cf66;
+  --status-archived: #ff6b6b;
+}
+
+html,
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-overflow-scrolling: touch;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-color: var(--background-color);
+  transition: background-color 0.3s ease;
+}
+
+#__next {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-x: none;
+  background-color: var(--background-color);
+  transition: background-color 0.3s ease;
+}
+
+* {
+  -webkit-touch-callout: none;
+  /* -webkit-user-select: none; */
+  /* user-select: none; */
+  touch-action: pan-y;
+}
+
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  /* Ensure better touch targets on mobile */
+  button {
+    min-height: 44px;
+  }
+
+  /* Better text rendering on mobile */
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Prevent horizontal scroll */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Better table handling on mobile */
+  table {
+    font-size: 0.875rem;
+  }
+
+  /* Creator dashboard mobile optimizations */
+  .creator-dashboard-content {
+    padding: 0.75rem !important;
+  }
+
+  /* Better spacing for mobile cards */
+  .mantine-Card-root {
+    padding: 1rem !important;
+  }
+
+  /* Responsive tabs */
+  .mantine-Tabs-list {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mantine-Tabs-tab {
+    flex-shrink: 0;
+  }
+}
+
+/* Tablet specific adjustments */
+@media (max-width: 992px) and (min-width: 769px) {
+  .creator-dashboard-content {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Button system — 4 types: primary, secondary, destructive, ghost */
+.btn-primary {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: 1px solid var(--btn-primary-border) !important;
+  border-radius: var(--btn-radius) !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover) !important;
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-text) !important;
+  border: none !important;
+  border-radius: var(--btn-radius) !important;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary-hover) !important;
+}
+
+.btn-destructive {
+  background-color: var(--btn-destructive-bg) !important;
+  color: var(--btn-destructive-text) !important;
+  border: none !important;
+  border-radius: var(--btn-radius) !important;
+}
+.btn-destructive:hover:not(:disabled) {
+  background-color: #dc2626 !important;
+}
+
+.btn-ghost {
+  background-color: transparent !important;
+  color: var(--btn-ghost-text) !important;
+  border: none !important;
+  border-radius: var(--btn-radius) !important;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--btn-ghost-hover) !important;
+}
+
+/* Ensure drawer overlay works properly */
+.mantine-Drawer-overlay {
+  backdrop-filter: blur(2px);
+}
+
+/* Business dashboard shell */
+.business-dashboard-shell {
+  --business-page-title-size: 22px;
+  --business-page-title-line-height: 1.15;
+  --business-page-subtitle-size: 14px;
+  --business-page-subtitle-line-height: 1.45;
+  --business-table-header-font-size: 13px;
+  --business-table-header-font-weight: 500;
+  --business-table-cell-font-size: 13px;
+  --business-table-header-padding: 11px 12px;
+  --business-table-cell-padding: 8px 12px;
+  --business-table-radius: 12px;
+  --business-table-shell-bg: transparent;
+  --business-table-header-bg: #ffffff;
+  --business-table-row-bg: #ffffff;
+  --business-table-row-hover-bg: #fafafa;
+  --business-table-sticky-cell-bg: #ffffff;
+}
+
+[data-mantine-color-scheme="dark"] .business-dashboard-shell,
+html.dark .business-dashboard-shell {
+  --business-table-shell-bg: transparent;
+  --business-table-header-bg: var(--card-background);
+  --business-table-row-bg: var(--card-background);
+  --business-table-row-hover-bg: var(--hover-background);
+  --business-table-sticky-cell-bg: var(--card-background);
+}
+
+/* Page header — consistent title + subtitle styling across business pages */
+.business-dashboard-shell .business-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.business-dashboard-shell .business-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.business-dashboard-shell .page-title,
+.business-dashboard-shell .business-page-title {
+  margin: 0 !important;
+  font-size: var(--business-page-title-size) !important;
+  line-height: var(--business-page-title-line-height) !important;
+  font-weight: 600 !important;
+  color: var(--text-color) !important;
+  letter-spacing: -0.01em;
+}
+
+.business-dashboard-shell .page-subtitle,
+.business-dashboard-shell .business-page-subtitle {
+  margin: 0 !important;
+  font-size: var(--business-page-subtitle-size) !important;
+  line-height: var(--business-page-subtitle-line-height) !important;
+  color: var(--muted-text) !important;
+}
+
+/* Table system — shared across the business dashboard */
+.business-dashboard-shell .business-table-card {
+  overflow: hidden;
+  border-radius: var(--business-table-radius);
+  background-color: var(--business-table-shell-bg);
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.business-dashboard-shell .business-table-shell {
+  overflow: hidden;
+  background-color: var(--business-table-shell-bg);
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.business-dashboard-shell .business-table,
+.business-dashboard-shell .mantine-Table-table {
+  background-color: var(--business-table-shell-bg) !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-thead, thead, .mantine-Table-tbody, tbody, .mantine-Table-tr, tr) {
+  border: none !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-th, th) {
+  background-color: var(--business-table-header-bg) !important;
+  color: var(--muted-text) !important;
+  padding: var(--business-table-header-padding) !important;
+  font-size: var(--business-table-header-font-size) !important;
+  font-weight: var(--business-table-header-font-weight) !important;
+  line-height: 1.3 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  border: none !important;
+  border-bottom: none !important;
+  vertical-align: middle;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-th, th)
+  .mantine-Text-root {
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  text-transform: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td) {
+  padding: var(--business-table-cell-padding) !important;
+  font-size: var(--business-table-cell-font-size) !important;
+  color: var(--text-color) !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-top: none !important;
+  vertical-align: middle;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-tr, tr) {
+  background-color: var(--business-table-row-bg);
+  transition: background-color 0.15s ease-in-out;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  tbody
+  :is(.mantine-Table-tr, tr)
+  > :is(.mantine-Table-td, td) {
+  background-color: var(--business-table-row-bg) !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  tbody
+  :is(.mantine-Table-tr, tr):hover {
+  background-color: var(--business-table-row-hover-bg) !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  tbody
+  :is(.mantine-Table-tr, tr):hover
+  > :is(.mantine-Table-td, td) {
+  background-color: var(--business-table-row-hover-bg) !important;
+}
+
+.business-dashboard-shell .business-table-sticky-right {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+}
+
+.business-dashboard-shell thead .business-table-sticky-right {
+  background-color: var(--business-table-header-bg) !important;
+}
+
+.business-dashboard-shell tbody .business-table-sticky-right {
+  background-color: var(--business-table-sticky-cell-bg) !important;
+}
+
+.business-dashboard-shell
+  tbody
+  :is(.mantine-Table-tr, tr):hover
+  .business-table-sticky-right {
+  background-color: var(--business-table-row-hover-bg) !important;
+}
+
+/* Action cells — prevent button + menu from wrapping to a second line */
+.business-table-actions-cell {
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.business-table-actions-cell .mantine-Group-root {
+  width: 100%;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td) {
+  --ui-select-bg: transparent;
+  --ui-select-border: none;
+  --ui-select-radius: 0;
+  --ui-select-padding: 0;
+  --ui-select-min-height: auto;
+  --ui-select-font-weight: 500;
+  --ui-select-text-transform: none;
+  --ui-select-letter-spacing: 0;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td)
+  :is(.mantine-Input-input, .mantine-Select-input, .mantine-TextInput-input) {
+  border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td)
+  :is(.mantine-Input-wrapper, .mantine-Select-wrapper) {
+  background: transparent !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td)
+  :is(.mantine-Input-section, .mantine-Select-section) {
+  background: transparent !important;
+}
+
+.business-dashboard-shell :is(.business-table, .mantine-Table-table)
+  :is(.mantine-Table-td, td)
+  [data-ui-select-trigger="true"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+
+.business-dashboard-shell .business-table-section-toggle {
+  cursor: pointer;
+  background: var(--gray-background) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.business-dashboard-shell .business-table-section-toggle:hover {
+  background: var(--gray-background) !important;
+}
+
+/* Deal section card — consistent styling for deal sub-components */
+.deal-section-card {
+  border-radius: 16px !important;
+  background-color: var(--gray-background) !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 24px !important;
+}
+
+/* Deal inner card — nested cards within sections (deliverables, milestones) */
+.deal-inner-card {
+  border-radius: 12px !important;
+  background-color: var(--card-background) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Deal section header — icon + title group, mb="lg" equivalent */
+.deal-section-header {
+  margin-bottom: 20px;
+}
+.deal-section-icon {
+  color: var(--brand-color);
+}
+
+/* Better scroll behavior */
+.mantine-ScrollArea-scrollbar {
+  z-index: 1000;
+}
+
+/* Unified input styling */
+.mantine-TextInput-input,
+.mantine-Textarea-input,
+.mantine-NumberInput-input,
+.mantine-Select-input,
+.mantine-PasswordInput-input,
+.mantine-MultiSelect-input {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--input-text) !important;
+  border-radius: var(--input-radius) !important;
+}
+
+.mantine-Textarea-input {
+  field-sizing: content !important;
+  min-height: 80px !important;
+  overflow: hidden !important;
+}
+
+/* Borderless input — looks like plain text until focused */
+.input-borderless .mantine-TextInput-input,
+.input-borderless .mantine-Textarea-input {
+  border: none !important;
+  background-color: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Step2 card inputs: visible text; green focus via wrapper; increased horizontal padding */
+.creator-step2-input-wrap.input-borderless .mantine-TextInput-input,
+.creator-step2-input-wrap.input-borderless .mantine-Textarea-input {
+  color: #111827 !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+.input-borderless .mantine-TextInput-input:focus,
+.input-borderless .mantine-Textarea-input:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove extra borders from TextInput/Textarea wrapper when inside borderless container (e.g. Step2) */
+.input-borderless .mantine-TextInput-wrapper,
+.input-borderless .mantine-Textarea-wrapper,
+.input-borderless [data-mantine-component="TextInput"] > div,
+.input-borderless [data-mantine-component="Textarea"] > div,
+.input-borderless [class*="Input-wrapper"] {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.mantine-TextInput-input:focus,
+.mantine-Textarea-input:focus,
+.mantine-NumberInput-input:focus,
+.mantine-Select-input:focus,
+.mantine-PasswordInput-input:focus,
+.mantine-MultiSelect-input:focus {
+  border-color: var(--input-focus-border) !important;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom DatePicker Styling */
+  .custom-datepicker .react-datepicker-wrapper {
+    width: 100%;
+  }
+
+  .custom-datepicker .react-datepicker__input-container input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .custom-datepicker .react-datepicker__input-container input:focus {
+    border-color: var(--brand-color);
+    box-shadow: 0 0 0 1px var(--brand-color);
+  }
+
+  .custom-datepicker .react-datepicker__input-container input::placeholder {
+    color: var(--muted-text);
+  }
+
+  /* Enhanced DatePicker Popup Styling */
+  .react-datepicker {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+    background-color: var(--card-background) !important;
+    font-family: "Manrope", sans-serif !important;
+  }
+
+  .react-datepicker__header {
+    background-color: var(--surface-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 16px 0 12px 0 !important;
+  }
+
+  .react-datepicker__current-month {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .react-datepicker__day-names {
+    margin-bottom: 8px !important;
+  }
+
+  .react-datepicker__day-name {
+    color: var(--muted-text) !important;
+    font-weight: 500 !important;
+    font-size: 12px !important;
+    width: 32px !important;
+    line-height: 32px !important;
+  }
+
+  .react-datepicker__day {
+    color: var(--text-color) !important;
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    margin: 2px !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .react-datepicker__day:hover {
+    background-color: var(--hover-background) !important;
+    border-radius: 8px !important;
+  }
+
+  .react-datepicker__day--selected {
+    background-color: var(--brand-color) !important;
+    color: white !important;
+    border-radius: 8px !important;
+  }
+
+  .react-datepicker__day--keyboard-selected {
+    background-color: var(--brand-color-light) !important;
+    color: white !important;
+    border-radius: 8px !important;
+  }
+
+  .react-datepicker__day--in-range {
+    background-color: rgba(65, 81, 255, 0.1) !important;
+    color: var(--brand-color) !important;
+    border-radius: 8px !important;
+  }
+
+  .react-datepicker__day--range-start,
+  .react-datepicker__day--range-end {
+    background-color: var(--brand-color) !important;
+    color: white !important;
+    border-radius: 8px !important;
+  }
+
+  .react-datepicker__day--outside-month {
+    color: var(--muted-text) !important;
+    opacity: 0.5 !important;
+  }
+
+  .react-datepicker__day--disabled {
+    color: var(--muted-text) !important;
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+  }
+
+  .react-datepicker__navigation {
+    top: 16px !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--border-color) !important;
+    background-color: var(--card-background) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .react-datepicker__navigation:hover {
+    background-color: var(--hover-background) !important;
+    border-color: var(--brand-color) !important;
+  }
+
+  .react-datepicker__navigation-icon::before {
+    border-color: var(--text-color) !important;
+    border-width: 2px 2px 0 0 !important;
+    width: 6px !important;
+    height: 6px !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .react-datepicker__navigation--previous {
+    left: 16px !important;
+  }
+
+  .react-datepicker__navigation--previous
+    .react-datepicker__navigation-icon::before {
+    transform: translate(-50%, -50%) rotate(-135deg) !important;
+  }
+
+  .react-datepicker__navigation--next {
+    right: 16px !important;
+  }
+
+  .react-datepicker__navigation--next
+    .react-datepicker__navigation-icon::before {
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+  }
+
+  .react-datepicker__navigation--disabled,
+  .react-datepicker__navigation--disabled:hover {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+  .react-datepicker__month-container {
+    float: none !important;
+  }
+
+  .react-datepicker__month {
+    margin: 16px !important;
+  }
+
+  .react-datepicker__triangle {
+    display: none !important;
+  }
+
+  /* High z-index for datepicker poppers in drawers */
+  .datepicker-popper-high-z {
+    z-index: 9999 !important;
+  }
+
+  /* Animation utilities */
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Dark theme — Zinc palette for Tailwind/shadcn */
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #36d080;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #52525b;
+  --chart-1: #5a7b8e;
+  --chart-2: #36d080;
+  --chart-3: #ff9800;
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: #18181b;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #36d080;
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: #27272a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #52525b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+  }
+}
+
+/* Hide scrollbars for creator dashboard content area */
+.creator-dashboard-content::-webkit-scrollbar {
+  display: none;
+}
+.creator-dashboard-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Public Profile Animation Styles */
+.animate-on-scroll {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.animate-on-scroll.fade-up {
+  transform: translateY(30px);
+}
+.animate-on-scroll.scale-in {
+  transform: scale(0.95);
+}
+.animate-on-scroll.slide-right {
+  transform: translateX(40px);
+}
+.animate-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+.animate-on-scroll.delay-1 {
+  transition-delay: 0.1s;
+}
+.animate-on-scroll.delay-2 {
+  transition-delay: 0.2s;
+}
+.animate-on-scroll.delay-3 {
+  transition-delay: 0.3s;
+}
+.animate-on-scroll.delay-4 {
+  transition-delay: 0.4s;
+}
+.animate-on-scroll.delay-5 {
+  transition-delay: 0.5s;
+}
+.animate-on-scroll.delay-6 {
+  transition-delay: 0.6s;
+}
+.public-profile-header {
+  opacity: 1;
+}
+.public-profile-badge {
+  transition: all 0.3s ease;
+}
+.public-profile-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.public-cta-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.public-cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+.public-cta-button:hover::before {
+  left: 100%;
+}
+.public-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.public-header-logo {
+  transition: all 0.3s ease;
+}
+.public-header-logo:hover {
+  transform: scale(1.05);
+}
+.public-about-card {
+  transition: all 0.3s ease;
+}
+.public-about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+.stat-card {
+  transition: all 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateX(8px);
+  border-left-color: #18181b;
+}
+.stats-learn-more-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 225, 87, 0.4);
+}
+.footer-link:hover {
+  color: #ffffff !important;
+  transform: translateX(4px);
+}
+.footer-logo:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+.social-icon-instagram {
+  transition: all 0.3s ease;
+}
+.social-icon-instagram:hover {
+  background-color: #27272a;
+  border-color: #52525b;
+  transform: translateY(-3px);
+}
+.social-icon-instagram:hover .instagram-icon {
+  stroke: #ffffff;
+}
+.social-icon-linkedin {
+  transition: all 0.3s ease;
+}
+.social-icon-linkedin:hover {
+  background-color: #27272a;
+  border-color: #52525b;
+  transform: translateY(-3px);
+}
+.social-icon-linkedin:hover .linkedin-icon {
+  fill: #ffffff;
+}
+.social-account-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Landing page styles */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #36d080 0%, #32cd80 50%, #5be690 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 4rem;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Invited deal step 3 – input focus (layered border + depth) */
+.invited-deal-input-focus:focus {
+  border: 2px solid #9ca3af !important;
+  box-shadow: inset 0 0 0 1px #6b7280, 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  outline: none;
+}
+
+/* Invited deal step 3 – on error: red border only, keep placeholder color unchanged */
+[data-error] .invited-deal-input-focus {
+  border-color: var(--mantine-color-error, #dc3545) !important;
+  --input-placeholder-color: #9ca3af !important;
+  color: #374151 !important;
+}
+
+/* Invited deal step 4 – checkbox: keep light background when checked so dark checkmark is visible */
+.invited-deal-terms-checkbox [data-checked] {
+  background-color: #f5f5f5 !important;
+  border-color: #303030 !important;
+}
+.invited-deal-terms-checkbox [data-checked] svg,
+.invited-deal-terms-checkbox [data-checked] svg path {
+  color: #303030 !important;
+  fill: #303030 !important;
+}
+
+/* Manager dashboard – avatar menu item hover */
+.manager-avatar-menu-dropdown .manager-avatar-menu-item:hover,
+.manager-avatar-menu-wrapper .manager-avatar-menu-item:hover {
+  background-color: #eeeeee !important;
+  color: #000000 !important;
+  border-radius: 4px;
+}
+.manager-avatar-menu-dropdown .manager-avatar-menu-item:focus,
+.manager-avatar-menu-wrapper .manager-avatar-menu-item:focus {
+  background-color: #eeeeee !important;
+  color: #000000 !important;
+  border-radius: 4px;
+}
+/* Dark theme: light hover on dark dropdown */
+.dark .manager-avatar-menu-dropdown .manager-avatar-menu-item:hover,
+.dark .manager-avatar-menu-wrapper .manager-avatar-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e4e4e7 !important;
+}
+.dark .manager-avatar-menu-dropdown .manager-avatar-menu-item:focus,
+.dark .manager-avatar-menu-wrapper .manager-avatar-menu-item:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e4e4e7 !important;
+}
+
+/* Reduce opacity for all text field placeholders */
+input::placeholder,
+textarea::placeholder {
+  opacity: 0.4 !important;
+}
+
+/* Mantine-specific placeholder styling */
+.mantine-TextInput-input::placeholder,
+.mantine-Textarea-input::placeholder,
+.mantine-Input-input::placeholder {
+  opacity: 0.4 !important;
+}
+
+/* Agent chat markdown */
+.agent-markdown h1, .agent-markdown h2, .agent-markdown h3 {
+  margin: 0.75em 0 0.25em;
+  font-weight: 700;
+}
+.agent-markdown h1 { font-size: 1.25em; }
+.agent-markdown h2 { font-size: 1.1em; }
+.agent-markdown h3 { font-size: 1em; }
+.agent-markdown p { margin: 0.4em 0; }
+.agent-markdown ul, .agent-markdown ol { margin: 0.4em 0; padding-left: 1.5em; }
+.agent-markdown li { margin: 0.15em 0; }
+.agent-markdown code {
+  background: var(--gray-background, #f1f3f5);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.agent-markdown pre {
+  background: var(--gray-background, #f1f3f5);
+  padding: 0.75em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.agent-markdown pre code { background: none; padding: 0; }
+.agent-markdown strong { font-weight: 700; }
+.agent-markdown em { font-style: italic; }
+.agent-markdown a { color: var(--brand-color); text-decoration: underline; }
+.agent-markdown--inline p {
+  margin: 0;
+  display: inline;
+}
+.agent-markdown--inline > :first-child {
+  margin-top: 0;
+}
+.agent-markdown--inline > :last-child {
+  margin-bottom: 0;
+}
+.agent-markdown table { border-collapse: collapse; margin: 0.5em 0; }
+.agent-markdown th, .agent-markdown td { border: 1px solid var(--border-color); padding: 0.35em 0.6em; }
+
+/* Heartbeat pulse animation */
+@keyframes heartbeat-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.15); }
+}
+
+/* Project card hover actions */
+.project-card .project-actions { opacity: 0; transition: opacity 0.15s; }
+.project-card:hover .project-actions { opacity: 1; }
+
+/* Agent chat input — Grok-style pill */
+.agent-chat-input-wrapper {
+  padding: 12px 16px;
+  border-top: none;
+}
+
+.agent-chat-input-pill {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 6px 6px 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agent-chat-input-pill:focus-within {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.agent-chat-input-field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 6px 0;
+}
+
+.agent-chat-input-field::placeholder {
+  color: var(--input-placeholder);
+}
+
+.agent-chat-input-send {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.agent-chat-input-send:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.agent-chat-input-send:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.agent-chat-input-send--stop {
+  background-color: var(--btn-destructive-bg);
+  color: var(--btn-destructive-text);
+}
+
+/* Agent user message bubble — Grok-style with chat tail */
+.agent-user-bubble {
+  max-width: 75%;
+  border-radius: 20px 20px 4px 20px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 10px 16px;
+}
+
+/* Inline edit hover — Notion-style value hover */
+.inline-edit-hover:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+/* Contract document section titles */
+.contract-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+.contract-subsection-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  color: var(--text-color);
+}
+
+/* Contract redline / change tracking styles */
+.redline-added {
+  background-color: rgba(54, 208, 128, 0.15);
+  border-left: 3px solid #36d080;
+  padding-left: 8px;
+}
+.redline-removed {
+  background-color: rgba(255, 71, 87, 0.1);
+  text-decoration: line-through;
+  color: var(--muted-text);
+}
+.redline-old-value {
+  text-decoration: line-through;
+  color: #ff4757;
+  margin-right: 8px;
+}
+.redline-new-value {
+  background-color: rgba(54, 208, 128, 0.2);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+
+/* In-chat expand/collapse toggle link */
+/* Shared card style for all in-chat rich components (creator results, deals, emails, posts, etc.) */
+.chat-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: box-shadow 150ms ease;
+}
+.chat-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.chat-see-more {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 500;
+  color: var(--btn-primary-bg);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  padding-left: var(--mantine-spacing-lg);
+}
+
+/* ─── /for/[brandSlug] Brand Page ────────────────────────────────────────── */
+
+.bpc-root {
+  min-height: 100vh;
+  background-color: #f0f0ef;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist-sans, system-ui, sans-serif);
+  padding-bottom: 140px; /* space for sticky chat bar */
+}
+
+/* Header */
+.bpc-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 56px;
+  background-color: #f0f0ef;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.bpc-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.bpc-signin-btn {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.bpc-signin-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Hero */
+.bpc-hero {
+  text-align: center;
+  padding: 48px 24px 32px;
+}
+
+.bpc-hero-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.bpc-hero-em {
+  font-style: italic;
+  color: #36d080;
+  font-weight: 700;
+}
+
+.bpc-hero-suffix {
+  font-style: normal;
+}
+
+.bpc-hero-sub {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Grid */
+.bpc-grid-wrapper {
+  flex: 1;
+  padding: 16px 24px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.bpc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .bpc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .bpc-grid {
+    grid-template-columns: 1fr;
+  }
+  .bpc-hero-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* Creator Card */
+.bpc-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+  position: relative;
+  user-select: none;
+}
+
+.bpc-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.bpc-card--selected {
+  border-color: #36d080;
+  box-shadow: 0 0 0 1px #36d080;
+}
+
+/* Selected check mark */
+.bpc-card-check {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #36d080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Platform badge (top right of card) */
+.bpc-card-platform {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+}
+
+.bpc-platform-badge {
+  display: inline-block;
+  background: rgba(30, 30, 30, 0.78);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.01em;
+}
+
+/* Colored avatar area */
+.bpc-card-avatar-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  width: 100%;
+}
+
+.bpc-card-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+  /* soft glow circle */
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+/* Card info section */
+.bpc-card-info {
+  padding: 12px 14px 14px;
+}
+
+.bpc-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 3px;
+}
+
+.bpc-card-meta {
+  font-size: 11.5px;
+  color: #888;
+  margin: 0 0 8px;
+}
+
+.bpc-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.bpc-niche-chip {
+  display: inline-block;
+  background: #f0f0ef;
+  color: #444;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.bpc-eng-chip {
+  display: inline-block;
+  background: transparent;
+  color: #999;
+  font-size: 10px;
+  font-weight: 400;
+  padding: 2px 0;
+}
+
+/* Loading spinner */
+.bpc-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.bpc-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #36d080;
+  border-radius: 50%;
+  animation: bpc-spin 0.75s linear infinite;
+}
+
+@keyframes bpc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Sticky Chat Bar ───────────────────────────────────────────────────────── */
+
+.bpc-chat-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 24px 24px;
+  background: #f0f0ef;
+}
+
+.bpc-chat-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04);
+  padding: 14px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* To: row */
+.bpc-to-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bpc-to-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  line-height: 22px;
+  flex-shrink: 0;
+}
+
+.bpc-recipients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.bpc-to-placeholder {
+  font-size: 13px;
+  color: #bbb;
+  line-height: 22px;
+}
+
+/* Recipient chip */
+.bpc-recipient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f5f5f5;
+  border-radius: 20px;
+  padding: 2px 8px 2px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+}
+
+.bpc-recipient-chip-emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.bpc-recipient-chip-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ccc;
+  color: #666;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.bpc-recipient-chip-x:hover {
+  background: #aaa;
+  color: #fff;
+}
+
+/* Message row */
+.bpc-msg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bpc-msg-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+
+.bpc-msg-input::placeholder {
+  color: #bbb;
+}
+
+.bpc-send-btn {
+  flex-shrink: 0;
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bpc-send-btn:hover:not(:disabled) {
+  background: #333;
+}
+
+.bpc-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Dark mode overrides */
+[data-mantine-color-scheme="dark"] .bpc-root {
+  background-color: #0f0f0f;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-header {
+  background-color: #0f0f0f;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-mantine-color-scheme="dark"] .bpc-signin-btn {
+  color: #e5e5e5;
+}
+[data-mantine-color-scheme="dark"] .bpc-signin-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+[data-mantine-color-scheme="dark"] .bpc-hero-title {
+  color: #f5f5f5;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-hero-sub {
+  color: #999;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-card {
+  background: #1a1a1a;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-card-name {
+  color: #f0f0f0;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-card-meta {
+  color: #777;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-niche-chip {
+  background: #2a2a2a;
+  color: #ccc;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-chat-bar {
+  background: #0f0f0f;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-chat-inner {
+  background: #1a1a1a;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-mantine-color-scheme="dark"] .bpc-to-label {
+  color: #777;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-msg-input {
+  color: #e5e5e5;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-send-btn {
+  background: #444;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-send-btn:hover:not(:disabled) {
+  background: #666;
+}
+
+[data-mantine-color-scheme="dark"] .bpc-recipient-chip {
+  background: #2a2a2a;
+  color: #ddd;
+}
+
+/* Subtle fade-in used by the pricing card when billing period toggles. */
+@keyframes pricingPriceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pricing-price-animate {
+  animation: pricingPriceFadeIn 220ms ease-out;
+}
+
+@keyframes toc-heading-flash {
+  0%   { background-color: transparent; }
+  15%  { background-color: rgba(54, 208, 128, 0.18); }
+  100% { background-color: transparent; }
+}
+
+.toc-highlight {
+  animation: toc-heading-flash 1.8s ease-out;
+  border-radius: 4px;
+  padding-left: 6px;
+  margin-left: -6px;
+}

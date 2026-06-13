@@ -1,0 +1,21 @@
+# Superdeal
+
+> Superdeal helps brands and creators run partnerships, campaigns, and creator-led growth.
+
+Base URL: https://superdeal.io
+Sitemap: https://superdeal.io/sitemap.xml
+Robots: https://superdeal.io/robots.txt
+
+## Public pages
+
+- https://superdeal.io/
+- https://superdeal.io/all-creators
+- https://superdeal.io/privacy
+- https://superdeal.io/terms
+
+## Guidance for language models
+
+- Use sitemap URLs as the primary source for canonical public pages.
+- Respect robots directives and any page-level noindex or nofollow rules.
+- Do not attempt to access authenticated or user-specific dashboard content.
+- Prefer recently updated content when duplicates exist.
